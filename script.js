@@ -2,10 +2,9 @@ const cityInput = document.getElementById("cityInput");
 const searchBtn = document.getElementById("searchBtn");
 const result = document.getElementById("result");
 
-// Replace with your OpenWeather API key
+
 const apiKey = "56e9a5b336e8ca10d14946be24eca94b";
 
-// Function to fetch weather
 async function getWeather(city){
     result.innerHTML = "Loading...";
     try{
@@ -20,7 +19,7 @@ async function getWeather(city){
         const data = await response.json();
         displayWeather(data);
 
-        // Save last searched city
+  
         localStorage.setItem("lastCity", city);
 
     }catch(error){
@@ -28,11 +27,11 @@ async function getWeather(city){
     }
 }
 
-// Function to display weather + map
+
 function displayWeather(data){
     const iconUrl = `https://openweathermap.org/img/wn/${data.weather[0].icon}@2x.png`;
 
-    // OpenStreetMap static map
+
     const mapUrl = `https://static-maps.yandex.ru/1.x/?ll=${data.coord.lon},${data.coord.lat}&size=450,200&z=10&l=map&pt=${data.coord.lon},${data.coord.lat},pm2rdm`;
 
     result.innerHTML = `
@@ -47,14 +46,14 @@ function displayWeather(data){
     `;
 }
 
-// Search button click
+
 searchBtn.addEventListener("click", ()=>{
     let city = cityInput.value.trim();
     if(city === "") return;
     getWeather(city);
 });
 
-// Enter key support
+
 cityInput.addEventListener("keydown",(e)=>{
     if(e.key === "Enter"){
         let city = cityInput.value.trim();
@@ -63,7 +62,7 @@ cityInput.addEventListener("keydown",(e)=>{
     }
 });
 
-// Load last searched city
+
 window.addEventListener("load", ()=>{
     let lastCity = localStorage.getItem("lastCity");
     if(lastCity){
